@@ -14,3 +14,24 @@ Retry strategies:
 * ImmediateRetryStrategy, runs retry immediately after fails
 * DelayRetryStrategy, runs retry after specified time parameters 
 * IncrementalDelayRetryStrategy, increase delay time after each retry for the same chapter
+
+Runbook hello world
+```ps
+Import-Module RunBookModule
+
+
+$chapter = New-Chapter -Name 'my first chapter' -Arguments @('Hello World') -Action {
+    param(
+        [string] $Message
+    )
+    Write-Host $Message
+}
+
+$section = New-SequenceSection -SectionName 'section'
+$runbook = New-Runbook -RunbookName 'runbook'
+
+Add-Chapter -Section $section -Chapter $chapter
+Add-Section -Runbook $runbook -Section $section
+Start-Runbook -Runbook $runbook
+Write-Report -Runbook $runbook
+```
